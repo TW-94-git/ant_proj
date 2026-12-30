@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>amr_aruco_tracker</name>
+  <version>0.1.0</version>
+  <description>정지 후 5장×ROI(aruco/shots)를 수신해 ArUco ID를 판독하고 aruco/result로 응답하는 노드</description>
+  <maintainer email="hv-04@example.com">장태원</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- ROS 2 Python 실행 및 공용 메시지 의존성 -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>ant_interfaces</exec_depend>
+
+  <!-- 단위 테스트 도구 -->
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
