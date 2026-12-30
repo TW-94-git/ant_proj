@@ -1,0 +1,10 @@
+robot_ns: robot4
+topic: /robot4/oakd/rgb/image_raw/compressed
+resolution: 704x704
+total_frames: 166
+detected_frames: 165
+detection_rate_pct: 99.4
+seen_marker_ids: [1, 3]
+avg_marker_px: 64.2
+saved_images: 30
+session_dir: /home/hv-04/Desktop/project4/detector/test_logs/robot4_20261230_205445

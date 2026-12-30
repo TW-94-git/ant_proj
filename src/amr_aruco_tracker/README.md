@@ -65,7 +65,7 @@ python3 src/amr_aruco_tracker/test/live_oakd_aruco_check.py --ros-args -r __ns:=
 ## 4. 관련 문서
 - 설계도: [`docs/aruco/ArUco_플로우차트_v2.drawio`](../../docs/aruco/ArUco_플로우차트_v2.drawio) · [미리보기 PNG](../../docs/aruco/ArUco_플로우차트_v2.png)
 - 인쇄용 마커: [`docs/aruco/ArUco_인쇄용_ID1-5_80mm_A4.pdf`](../../docs/aruco/ArUco_인쇄용_ID1-5_80mm_A4.pdf)
-- 실물 1차 테스트 이미지: [`docs/aruco/test_image/`](../../docs/aruco/test_image/)
+- 실물 360° 테스트 결과 보고서: [`docs/aruco/aruco_test_result/ArUco_실물테스트_결과보고서.md`](../../docs/aruco/aruco_test_result/ArUco_실물테스트_결과보고서.md)
 
 ---
 
