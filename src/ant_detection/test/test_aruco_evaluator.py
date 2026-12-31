@@ -16,7 +16,7 @@ test_aruco_evaluator.py
     8. min_marker_px(20.0 px) 미만 초소형 노이즈 오인식 필터링 검증
 
 실행 방법:
-    pytest ~/ant_proj/src/amr_aruco_tracker/test/test_aruco_evaluator.py -v
+    pytest ~/ant_proj/src/ant_detection/test/test_aruco_evaluator.py -v
 ================================================================================
 """
 
@@ -29,7 +29,7 @@ import cv2
 import numpy as np
 import pytest
 
-from amr_aruco_tracker.aruco_evaluator import (
+from ant_detection.aruco_evaluator import (
     NOT_FOUND,
     OTHER_ID,
     TARGET_FOUND,

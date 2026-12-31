@@ -18,10 +18,10 @@ live_oakd_aruco_check.py
     source ~/ant_ws/install/setup.bash
 
     # 4번 로봇 카메라 (기본값: robot4)
-    python3 ~/ant_ws/src/amr_aruco_tracker/test/live_oakd_aruco_check.py --ros-args -r __ns:=/robot4
+    python3 ~/ant_proj/src/ant_detection/test/live_oakd_aruco_check.py --ros-args -r __ns:=/robot4
 
     # 5번 로봇 카메라
-    python3 ~/ant_ws/src/amr_aruco_tracker/test/live_oakd_aruco_check.py --ros-args -r __ns:=/robot5
+    python3 ~/ant_proj/src/ant_detection/test/live_oakd_aruco_check.py --ros-args -r __ns:=/robot5
 
 조작 키:
     - s : 현재 화면을 즉시 frames/ 폴더에 수동 저장

@@ -14,11 +14,11 @@ mock_shots_publisher.py
 실행 예시:
     # 터미널 1
     source ~/ant_proj/install/setup.bash
-    ros2 launch amr_aruco_tracker aruco_tracker.launch.py robot_ns:=robot4
+    ros2 launch ant_detection aruco_tracker.launch.py robot:=robot4
 
     # 터미널 2
     source ~/ant_proj/install/setup.bash
-    python3 ~/ant_proj/src/amr_aruco_tracker/test/mock_shots_publisher.py
+    python3 ~/ant_proj/src/ant_detection/test/mock_shots_publisher.py
 ================================================================================
 """
 
