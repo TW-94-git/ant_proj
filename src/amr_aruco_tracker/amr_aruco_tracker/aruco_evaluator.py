@@ -18,7 +18,7 @@ aruco_evaluator.py
 """
 
 from dataclasses import dataclass, field
-from typing import Callable, List, Optional, Sequence, Set, Tuple
+from typing import Callable, List, Optional, Sequence, Set
 
 import cv2
 import numpy as np

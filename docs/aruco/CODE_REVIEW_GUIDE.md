@@ -27,11 +27,11 @@
 
 띄울 자료: [ArUco_플로우차트_v2.png](./ArUco_플로우차트_v2.png)
 
-- **담당 범위 (`C3. 인식 — ArUco 판독`):** `band_detector`(김용수) → **`amr_aruco_tracker_node`(장태원)** → `band_detector` → `follow_and_verify`(김태호, DB `mission` 표 단일 기록)
+- **담당 범위 (`C3-3. 인식 — ArUco 판독`):** `marker_node(구 band_detector)`(김용수) → **`amr_aruco_tracker_node`(장태원)** → `marker_node` → `follow_and_verify`(김태호, DB `aruco_log` 표 단일 기록)
 - **입출력 계약 (PC 내부 전용, `RELIABLE · KEEP_LAST(1)`):**
   - **IN:** `/robot{4,5}/aruco/shots` (`ArucoShotArray` — 정지 후 `0.2 s` 간격 `5장 × 모든 각반 ROI`)
   - **OUT:** `/robot{4,5}/aruco/result` (`ArucoResult` — 요청당 `1회` 응답, `mission_id`·`shot_set` 에코)
-  - **타임아웃:** 김용수님 노드에서 `2.0 s`(`result_timeout`) 초과 시 `NOT_FOUND(3)` 처리
+  - **타임아웃:** 김용수님 노드에서 `2.0 s`(`result_wait_s`, 구 `result_timeout`) 초과 시 `NOT_FOUND(3)` 처리
 - **판정 우선순위:**
   1. **`TARGET_FOUND (1)`**: `is_target_person` 무관, 목표 ID가 어느 사진·ROI에서든 `1번`이라도 검출되면 **즉시 중단(Early Exit)**
   2. **`OTHER_ID (2)`**: 전체를 다 검사했는데 목표 ID는 없고, **추종 대상(`is_target_person=True`)**에서 타/탈락 ID가 읽힌 경우
@@ -85,7 +85,7 @@ src/
 1. **요청 단위 상태 초기화:** `evaluate_shots()` 진입 시마다 `read_ids`, `bystander_ids`, `other_id_found`를 지역 변수로 새로 생성해 이전 임무(`M-101`) 상태가 다음 요청(`M-102`)에 절대 섞이지 않음
 2. **흑백 직접 디코딩 & 예외 방어:** `cv2.imdecode(..., cv2.IMREAD_GRAYSCALE)`로 컬러 변환을 생략하고, 손상 이미지(`None`)가 들어와도 노드 중단 없이 경고 로그 후 다음 ROI로 진행
 3. **`min_marker_px = 20.0` 필터:** 4개 변 평균 길이가 `20.0 px` 미만인 초소형 오인식(1차 실측 `6.7~14.7 px`)을 제거
-4. **`bystander_ids` 분리 + Early Exit + 에코:** 목표 ID 검출 시 즉시 종료(`matched_count=1`), 옆 사람 타 ID는 `read_ids`에서 제외하고 노드 로그로만 기록, `mission_id`·`shot_set`은 요청 값 그대로 에코 (DB `mission` 표 직접 쓰기 없음)
+4. **`bystander_ids` 분리 + Early Exit + 에코:** 목표 ID 검출 시 즉시 종료(`matched_count=1`), 옆 사람 타 ID는 `read_ids`에서 제외하고 노드 로그로만 기록, `mission_id`·`shot_set`은 요청 값 그대로 에코 (DB `aruco_log` 표 직접 쓰기 없음)
 
 > **로직 분리 이유:** ROS 통신(`amr_aruco_tracker_node.py`)과 판독 로직(`aruco_evaluator.py`)을 분리해, 로봇 없이도 `pytest`로 8개 엣지 케이스를 `0.16 s` 안에 검증 가능.
 
@@ -118,7 +118,7 @@ OpenCV 4.9 `cv2.aruco.getPredefinedDictionary` 기준 실측 속성:
 | **개선 후 (2차)** | 평면 보드롱 + `min_marker_px=20.0` | `3.0 m` | `123 / 196` | `62.8%` | `22.0 px` (`20.0~24.3`) | **`0건`** |
 
 - **상세 보고서 및 매칭 로그(94행):** [aruco_test_result/ArUco_실물테스트_결과보고서.md](./aruco_test_result/ArUco_실물테스트_결과보고서.md)
-- **팀 연동 결론:** `3.0 m`부터는 `20~24 px` 경계에 가까워 검출률이 `62.8%`로 하락 → `band_detector` 정지·촬영 거리는 **`1.0 ~ 2.0 m` 이내(권장 `1.0 ~ 1.5 m`)**로 제안.
+- **팀 연동 결론:** `3.0 m`부터는 `20~24 px` 경계에 가까워 검출률이 `62.8%`로 하락 → `marker_node(구 band_detector)` 정지·촬영 거리는 **`1.0 ~ 2.0 m` 이내(권장 `1.0 ~ 1.5 m`)**로 제안.
 
 ### 3-3. 비교표 3 — 기능 테스트 및 응답 시간 검증 (정적 로그)
 
@@ -143,10 +143,10 @@ OpenCV 4.9 `cv2.aruco.getPredefinedDictionary` 기준 실측 속성:
    **A.** 1차 실측에서 오인식된 마커가 대부분 `6.7~14.7 px`의 초소형 노이즈였고, 정상 마커는 `2.0 m`에서도 `20.1~36.4 px`, `1.0 m`에서 `34.8~134.6 px`로 측정됐습니다. 경계값 `20.0 px`로 자르자 2차 3개 거리 전체(`522`프레임)에서 오인식이 **`0건`**이 됐습니다.
 
 3. **Q. 옆 사람 각반의 ID가 `read_ids`에 들어가면 어떤 문제가 생기나요?**  
-   **A.** `band_detector`(김용수님 노드)는 `read_ids`에 목표가 아닌 번호가 있으면 `WRONG_MARKER`로 탈락 처리합니다. 따라서 `is_target_person=False`인 ROI의 타 ID는 **`read_ids`에서 제외하고 `bystander_ids` 로그로만 남겨** 오탈락을 막았습니다. (단, 옆 사람 ROI에서 목표 ID가 읽힌 경우는 Early Exit로 `TARGET_FOUND` 성공 처리)
+   **A.** `marker_node(구 band_detector)`(김용수님 노드)는 `read_ids`에 목표가 아닌 번호가 있으면 `WRONG_MARKER`로 탈락 처리합니다. 따라서 `is_target_person=False`인 ROI의 타 ID는 **`read_ids`에서 제외하고 `bystander_ids` 로그로만 남겨** 오탈락을 막았습니다. (단, 옆 사람 ROI에서 목표 ID가 읽힌 경우는 Early Exit로 `TARGET_FOUND` 성공 처리)
 
 4. **Q. 5장 × 다수 ROI를 처리하는데 `2.0 s` 타임아웃 안에 끝나나요?**  
    **A.** JPEG를 컬러로 풀지 않고 `IMREAD_GRAYSCALE`로 바로 디코딩하며, 목표 ID를 찾으면 즉시 중단(Early Exit)합니다. 로컬 ROS 2 토픽 통합 테스트 실측 **처리 `4.1~7.3 ms`, 왕복 `5.7~10.0 ms`**로 `2,000 ms` 타임아웃 대비 `0.5%` 수준입니다. (`ros2 bag play` 단독 재생 처리 시간도 `6.0~9.8 ms`)
 
-5. **Q. `mission` DB에는 왜 이 노드가 직접 기록하지 않나요?**  
-   **A.** PC3 MongoDB의 `mission` 테이블은 임무 제어 노드(`follow_and_verify`, 김태호님)가 단일 지점으로 기록해 중복·충돌을 방지합니다. ArUco 노드는 `mission_id`·`shot_set`을 그대로 에코해 판정 결과만 돌려주는 순수 판독 서비스 역할을 합니다.
+5. **Q. `aruco_log` DB에는 왜 이 노드가 직접 기록하지 않나요?**  
+   **A.** PC3 MongoDB의 `aruco_log` 테이블은 임무 제어 노드(`follow_and_verify`, 김태호님 `mission_node`)가 단일 지점으로 기록해 중복·충돌을 방지합니다. ArUco 노드는 `mission_id`·`shot_set`을 그대로 에코해 판정 결과만 돌려주는 순수 판독 서비스 역할을 합니다.

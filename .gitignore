@@ -1,15 +1,96 @@
-# ROS 2 빌드 산출물 및 로그
+# =========================
+# ROS 2 (colcon / ament)
+# =========================
 build/
 install/
 log/
+*.egg-info/
+COLCON_IGNORE
+
+# ROS 1 (catkin, 필요 시 대비)
+devel/
+.catkin_workspace
+
+# ROS Bag / Recording / Logs / DDS
+rosbag2_*/
+*.bag
+*.db3
+*.mcap
+*.shm
+fastdds_*.log
+.ros/
+
+# Gazebo / RViz / Simulation caches
+.gazebo/
+*.dae.cache
+
+# =========================
+# Python / FastAPI
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Packaging / Distribution
+dist/
+build/
+eggs/
+.eggs/
+wheels/
+*.egg
+pip-wheel-metadata/
+
+# Testing / Coverage / Linting / Type-checking
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local DB / Storage (SQLite 등)
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs
+logs/
+*.log
+uvicorn*.log
+
+# =========================
+# IDE / Editor / OS
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# =========================
+# Project Local Outputs
+# =========================
 bags/
 test_logs/
-
-# Python 캐시 및 테스트 임시 파일
-__pycache__/
-*.pyc
-*.pyo
-.pytest_cache/
-
-# 임시 압축 파일
 *.zip

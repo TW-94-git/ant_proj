@@ -7,13 +7,13 @@
         <mxCell id="zone_c3" parent="1" vertex="1" value="C3. 인식 — ArUco 판독 (/robot{4,5} 각각 실행)" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=#1a1a1a;strokeWidth=3;verticalAlign=top;align=left;spacingLeft=24;spacingTop=14;fontSize=42;fontStyle=1;fontColor=#1a1a1a;">
           <mxGeometry x="20" y="20" width="2340" height="2860" as="geometry"/>
         </mxCell>
-        <mxCell id="subtitle" parent="zone_c3" vertex="1" value="범위: band_detector(김용수) → amr_aruco_tracker_node(장태원) → band_detector · 상수 값은 별도 상수표에서 관리 · PC 내부 전용(라즈베리 파이 미사용)" style="text;html=1;fontSize=15;align=left;verticalAlign=middle;fontColor=#444444;">
+        <mxCell id="subtitle" parent="zone_c3" vertex="1" value="범위: marker_node(김용수) → amr_aruco_tracker_node(장태원) → marker_node · 상수 값은 별도 상수표에서 관리 · PC 내부 전용(라즈베리 파이 미사용)" style="text;html=1;fontSize=15;align=left;verticalAlign=middle;fontColor=#444444;">
           <mxGeometry x="26" y="78" width="2280" height="30" as="geometry"/>
         </mxCell>
         <mxCell id="conn_h_0" parent="zone_c3" vertex="1" value="어느 중심에 붙나" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#666666;strokeWidth=1.2;fontSize=15;fontStyle=1;fontColor=#1a1a1a;align=center;verticalAlign=middle;">
           <mxGeometry x="30" y="122" width="320" height="44" as="geometry"/>
         </mxCell>
-        <mxCell id="conn_r_0" parent="zone_c3" vertex="1" value="band_detector →&lt;br&gt;중심 A. 단독 주행" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=13.5;fontColor=#1a1a1a;align=center;verticalAlign=middle;spacing=6;">
+        <mxCell id="conn_r_0" parent="zone_c3" vertex="1" value="marker_node →&lt;br&gt;중심 A. 단독 주행" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=13.5;fontColor=#1a1a1a;align=center;verticalAlign=middle;spacing=6;">
           <mxGeometry x="30" y="166" width="320" height="62" as="geometry"/>
         </mxCell>
         <mxCell id="conn_h_1" parent="zone_c3" vertex="1" value="중심/이전 노드에 주는 것 (이름: 형식, 주기)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#666666;strokeWidth=1.2;fontSize=15;fontStyle=1;fontColor=#1a1a1a;align=center;verticalAlign=middle;">
@@ -31,7 +31,7 @@
         <mxCell id="conn_h_3" parent="zone_c3" vertex="1" value="끊기면 하는 일" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#666666;strokeWidth=1.2;fontSize=15;fontStyle=1;fontColor=#1a1a1a;align=center;verticalAlign=middle;">
           <mxGeometry x="1390" y="122" width="570" height="44" as="geometry"/>
         </mxCell>
-        <mxCell id="conn_r_3" parent="zone_c3" vertex="1" value="result_timeout 초과 시&lt;br&gt;미검출(NOT_FOUND) 처리" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=13.5;fontColor=#1a1a1a;align=center;verticalAlign=middle;spacing=6;">
+        <mxCell id="conn_r_3" parent="zone_c3" vertex="1" value="result_wait_s 초과 시&lt;br&gt;미검출(NOT_FOUND) 처리" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=13.5;fontColor=#1a1a1a;align=center;verticalAlign=middle;spacing=6;">
           <mxGeometry x="1390" y="166" width="570" height="62" as="geometry"/>
         </mxCell>
         <mxCell id="conn_h_4" parent="zone_c3" vertex="1" value="담당" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#666666;strokeWidth=1.2;fontSize=15;fontStyle=1;fontColor=#1a1a1a;align=center;verticalAlign=middle;">
@@ -49,10 +49,10 @@
         <mxCell id="p_side" parent="scr" vertex="1" value="C3-2. 타 ID · 재시도 · 종료" style="rounded=0;fillColor=none;strokeColor=#999999;strokeWidth=1.5;dashed=1;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=30;fontStyle=1;html=1;fontColor=#1a1a1a;">
           <mxGeometry x="1400" y="82" width="850" height="1680" as="geometry"/>
         </mxCell>
-        <mxCell id="n_start" parent="scr" vertex="1" value="시작 (노드 기동 · 콜백 대기)&lt;br&gt;&lt;font style='font-size:12px' color='#555555'&gt;marker_dict: int · marker_size: float (m)&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontSize=14;fontColor=#1a1a1a;strokeColor=#333333;strokeWidth=1.5;rounded=1;arcSize=50;fillColor=#e6e6e6;fontStyle=1;fontSize=16;">
+        <mxCell id="n_start" parent="scr" vertex="1" value="시작 (노드 기동 · 콜백 대기)&lt;br&gt;&lt;font style='font-size:12px' color='#555555'&gt;marker_dict: int · min_marker_px: float (px)&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontSize=14;fontColor=#1a1a1a;strokeColor=#333333;strokeWidth=1.5;rounded=1;arcSize=50;fillColor=#e6e6e6;fontStyle=1;fontSize=16;">
           <mxGeometry x="240" y="165" width="375" height="95" as="geometry"/>
         </mxCell>
-        <mxCell id="n_trigger" parent="scr" vertex="1" value="&lt;b&gt;[이벤트 트리거] 다른 구역에서 오는 입력&lt;/b&gt;&lt;br&gt;송신: band_detector (로봇 정지 후 1회)&lt;br&gt;토픽: /robot{4,5}/aruco/shots · ArucoShotArray&lt;br&gt;QoS: qos_reliability · KEEP_LAST(qos_queue_size)" style="html=1;whiteSpace=wrap;rounded=0;dashed=1;fillColor=#fffbe6;strokeColor=#8a6d00;strokeWidth=1.8;fontColor=#1a1a1a;fontSize=13;align=center;verticalAlign=middle;spacing=6;">
+        <mxCell id="n_trigger" parent="scr" vertex="1" value="&lt;b&gt;[이벤트 트리거] 다른 구역에서 오는 입력&lt;/b&gt;&lt;br&gt;송신: marker_node (로봇 정지 후 1회)&lt;br&gt;토픽: /robot{4,5}/aruco/shots · ArucoShotArray&lt;br&gt;QoS: qos_reliability · KEEP_LAST(qos_queue_size)" style="html=1;whiteSpace=wrap;rounded=0;dashed=1;fillColor=#fffbe6;strokeColor=#8a6d00;strokeWidth=1.8;fontColor=#1a1a1a;fontSize=13;align=center;verticalAlign=middle;spacing=6;">
           <mxGeometry x="840" y="162" width="375" height="114" as="geometry"/>
         </mxCell>
         <mxCell id="n_init" parent="scr" vertex="1" value="&lt;font style=&quot;font-size:15px&quot;&gt;&lt;b&gt;내부 상태 변수를 초기화한다&lt;/b&gt;&lt;/font&gt;&lt;br&gt;알고리즘: 콜백 진입 시 지역 변수 리셋&lt;br&gt;read_ids: set[int] · matched_count: int&lt;br&gt;other_id_found: bool · bystander_ids: set[int]&lt;br&gt;&lt;font color=&quot;#555555&quot; style=&quot;font-size:12px&quot;&gt;이유: 이전 요청 상태 잔류 방지&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1d4ed8&quot; style=&quot;font-size:12px&quot;&gt;자료: 팀 합의 규격 (3-2)&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontSize=14;fontColor=#1a1a1a;strokeColor=#333333;strokeWidth=1.5;rounded=0;fillColor=#ffffff;spacingBottom=24;">
@@ -76,7 +76,7 @@
         <mxCell id="n_dec_out" parent="scr" vertex="1" value="내보냄: gray: np.ndarray (H×W, uint8)" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eef4ff;strokeColor=#1a1a1a;strokeWidth=1.2;fontColor=#1e3a8a;fontSize=12;align=center;verticalAlign=middle;">
           <mxGeometry x="240" y="1025" width="375" height="26" as="geometry"/>
         </mxCell>
-        <mxCell id="n_det" parent="scr" vertex="1" value="&lt;font style=&quot;font-size:15px&quot;&gt;&lt;b&gt;ROI 안에서 ArUco 마커 ID를 검출한다&lt;/b&gt;&lt;/font&gt;&lt;br&gt;알고리즘: cv2.aruco.ArucoDetector&lt;br&gt;marker_dict: int · min_marker_px: float (px)&lt;br&gt;is_target_person=True만 read_ids 기록&lt;br&gt;(옆 사람 타 ID는 bystander_ids 로그)&lt;br&gt;&lt;font color=&quot;#555555&quot; style=&quot;font-size:12px&quot;&gt;이유: 단순 패턴·해밍 거리 최대·초소형 오인식 제외&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1d4ed8&quot; style=&quot;font-size:12px&quot;&gt;자료: OpenCV ArUco&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontSize=14;fontColor=#1a1a1a;strokeColor=#333333;strokeWidth=1.5;rounded=0;fillColor=#ffffff;spacingBottom=24;">
+        <mxCell id="n_det" parent="scr" vertex="1" value="&lt;font style=&quot;font-size:15px&quot;&gt;&lt;b&gt;ROI 안에서 ArUco 마커 ID를 검출한다&lt;/b&gt;&lt;/font&gt;&lt;br&gt;알고리즘: cv2.aruco.ArucoDetector&lt;br&gt;marker_dict: int · min_marker_px: float (px)&lt;br&gt;is_target_person=True만 read_ids 기록&lt;br&gt;(옆 사람 타 ID는 bystander_ids 로그)&lt;br&gt;&lt;font color=&quot;#555555&quot; style=&quot;font-size:12px&quot;&gt;이유: 셀 크기 최대·4×4 최소 사전·초소형 오인식 제외&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1d4ed8&quot; style=&quot;font-size:12px&quot;&gt;자료: OpenCV ArUco&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontSize=14;fontColor=#1a1a1a;strokeColor=#333333;strokeWidth=1.5;rounded=0;fillColor=#ffffff;spacingBottom=24;">
           <mxGeometry x="240" y="1115" width="375" height="175" as="geometry"/>
         </mxCell>
         <mxCell id="n_det_out" parent="scr" vertex="1" value="내보냄: detected_ids, read_ids, bystander_ids" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eef4ff;strokeColor=#1a1a1a;strokeWidth=1.2;fontColor=#1e3a8a;fontSize=12;align=center;verticalAlign=middle;">
@@ -85,7 +85,7 @@
         <mxCell id="n_is_tgt" parent="scr" vertex="1" value="&lt;b&gt;target_marker_id가&lt;/b&gt;&lt;br&gt;1번이라도 검출됐는가?&lt;br&gt;&lt;font style='font-size:12px' color='#555555'&gt;is_target_person 무관 · 최우선&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontSize=14;fontColor=#1a1a1a;strokeColor=#333333;strokeWidth=1.5;rhombus;fillColor=#fff2cc;spacingLeft=70;spacingRight=70;">
           <mxGeometry x="210" y="1380" width="435" height="208" as="geometry"/>
         </mxCell>
-        <mxCell id="n_pub" parent="scr" vertex="1" value="&lt;font style=&quot;font-size:15px&quot;&gt;&lt;b&gt;판독 결과를 aruco/result로 발행한다&lt;/b&gt;&lt;/font&gt;&lt;br&gt;알고리즘: rclpy Publisher (1회 응답)&lt;br&gt;mission_id: string · shot_set: uint8 (에코)&lt;br&gt;status: uint8 · read_ids: int32[] (추종 대상만)&lt;br&gt;bystander_ids: 로그 기록 전용&lt;br&gt;&lt;font color=&quot;#555555&quot; style=&quot;font-size:12px&quot;&gt;이유: DB mission 기록은 태호님 단일 처리&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1d4ed8&quot; style=&quot;font-size:12px&quot;&gt;자료: ArucoResult.msg&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontSize=14;fontColor=#1a1a1a;strokeColor=#333333;strokeWidth=1.5;shape=process;size=0.06;fillColor=#ffffff;spacingBottom=24;">
+        <mxCell id="n_pub" parent="scr" vertex="1" value="&lt;font style=&quot;font-size:15px&quot;&gt;&lt;b&gt;판독 결과를 aruco/result로 발행한다&lt;/b&gt;&lt;/font&gt;&lt;br&gt;알고리즘: rclpy Publisher (1회 응답)&lt;br&gt;mission_id: string · shot_set: uint8 (에코)&lt;br&gt;status: uint8 · read_ids: int32[] (추종 대상만)&lt;br&gt;bystander_ids: 로그 기록 전용&lt;br&gt;&lt;font color=&quot;#555555&quot; style=&quot;font-size:12px&quot;&gt;이유: DB aruco_log 기록은 태호님 단일 처리&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#1d4ed8&quot; style=&quot;font-size:12px&quot;&gt;자료: ArucoResult.msg&lt;/font&gt;" style="html=1;whiteSpace=wrap;fontSize=14;fontColor=#1a1a1a;strokeColor=#333333;strokeWidth=1.5;shape=process;size=0.06;fillColor=#ffffff;spacingBottom=24;">
           <mxGeometry x="840" y="1390" width="375" height="185" as="geometry"/>
         </mxCell>
         <mxCell id="n_pub_out" parent="scr" vertex="1" value="내보냄: /robot{4,5}/aruco/result (ArucoResult)" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#eef4ff;strokeColor=#1a1a1a;strokeWidth=1.2;fontColor=#1e3a8a;fontSize=12;align=center;verticalAlign=middle;">
@@ -205,7 +205,7 @@
               <mxPoint x="1285" y="1525"/>
             </Array></mxGeometry>
         </mxCell>
-        <mxCell id="e_pub_end" parent="scr" edge="1" source="n_pub_out" target="n_end" value="응답 완료 (band_detector 수신)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=8 5;jumpStyle=arc;jumpSize=10;endArrow=block;endFill=1;strokeColor=#0f766e;strokeWidth=2.5;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;">
+        <mxCell id="e_pub_end" parent="scr" edge="1" source="n_pub_out" target="n_end" value="응답 완료 (marker_node 수신)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=8 5;jumpStyle=arc;jumpSize=10;endArrow=block;endFill=1;strokeColor=#0f766e;strokeWidth=2.5;fontSize=13;fontStyle=1;labelBackgroundColor=#ffffff;">
           <mxGeometry relative="1" as="geometry"></mxGeometry>
         </mxCell>
         <mxCell id="if_panel" parent="zone_c3" vertex="1" value="&lt;b&gt;메시지 인터페이스 정의 (공용 패키지: ant_interfaces/msg/ — PC 내부 전용)&lt;/b&gt;" style="rounded=0;fillColor=#fafafa;strokeColor=#4338ca;strokeWidth=2.5;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=22;html=1;fontColor=#1e1b4b;">
@@ -310,7 +310,7 @@
         <mxCell id="td_r_0_2" parent="zone_c3" vertex="1" value="김태호님·DB" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=13.5;fontColor=#1a1a1a;align=center;verticalAlign=middle;spacing=6;">
           <mxGeometry x="1660" y="2494" width="220" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="td_r_0_3" parent="zone_c3" vertex="1" value="mission 표는 태호님 단일 기록" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=13.5;fontColor=#1a1a1a;align=center;verticalAlign=middle;spacing=6;">
+        <mxCell id="td_r_0_3" parent="zone_c3" vertex="1" value="aruco_log 표는 태호님 단일 기록" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=13.5;fontColor=#1a1a1a;align=center;verticalAlign=middle;spacing=6;">
           <mxGeometry x="1880" y="2494" width="410" height="68" as="geometry"/>
         </mxCell>
         <mxCell id="td_r_1_0" parent="zone_c3" vertex="1" value="실물 연동 통합 테스트" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=13.5;fontColor=#1a1a1a;align=center;verticalAlign=middle;spacing=6;">
@@ -322,7 +322,7 @@
         <mxCell id="td_r_1_2" parent="zone_c3" vertex="1" value="장태원·김용수" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=13.5;fontColor=#1a1a1a;align=center;verticalAlign=middle;spacing=6;">
           <mxGeometry x="1660" y="2562" width="220" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="td_r_1_3" parent="zone_c3" vertex="1" value="평면 1~2m 단독 실측 완료, band_detector 연동 예정" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=13.5;fontColor=#1a1a1a;align=center;verticalAlign=middle;spacing=6;">
+        <mxCell id="td_r_1_3" parent="zone_c3" vertex="1" value="평면 1~2m 단독 실측 완료, marker_node 연동 예정" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=13.5;fontColor=#1a1a1a;align=center;verticalAlign=middle;spacing=6;">
           <mxGeometry x="1880" y="2562" width="410" height="68" as="geometry"/>
         </mxCell>
       </root>
