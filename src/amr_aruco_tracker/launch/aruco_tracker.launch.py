@@ -4,7 +4,6 @@ aruco_tracker.launch.py
 역할:
     amr_aruco_tracker_node를 로봇 네임스페이스(robot4 / robot5)와 함께
     간편하게 실행하는 ROS 2 Launch 파일입니다.
-    (강의안 Day5/Day6 기준: "모듈로 제작하고 launch 파일로 구현")
 
 실행 예시:
     # 기본값(robot4) 실행
@@ -22,6 +21,7 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
+    """robot_ns launch 인자를 받아 해당 네임스페이스로 amr_aruco_tracker_node를 실행합니다."""
     # 실행 시 robot_ns:=robot4 또는 robot_ns:=robot5 로 지정할 수 있는 인자 선언
     robot_ns_arg = DeclareLaunchArgument(
         'robot_ns',
@@ -31,7 +31,7 @@ def generate_launch_description():
 
     robot_ns = LaunchConfiguration('robot_ns')
 
-    # 강의안 day2/2_1_e 패턴에 맞춰 ROS 2 표준 namespace를 노드에 그대로 부여합니다.
+    # ROS 2 표준 namespace를 노드에 부여합니다.
     # (노드 내부 self.get_namespace()가 /robot4 또는 /robot5로 읽힙니다.)
     aruco_tracker_node = Node(
         package='amr_aruco_tracker',

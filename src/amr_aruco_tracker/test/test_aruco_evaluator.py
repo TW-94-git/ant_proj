@@ -5,7 +5,7 @@ test_aruco_evaluator.py
     ROS 2 토픽을 띄우지 않고 ArucoRoiEvaluator(순수 판독 로직)만 빠르게
     검증하는 pytest 단위 테스트 모음입니다.
 
-테스트 대상 7개 케이스 (ArUco_개발_및_부분테스트_체크리스트.md 기준):
+테스트 대상 8개 케이스:
     1. 목표 ID(3) 검출 성공 + Early Exit 동작 확인
     2. 추종 대상(is_target_person=True) ROI에서 타 ID(7) 검출 -> OTHER_ID(2)
     3. 추종 대상(is_target_person=True) ROI에서 탈락 ID(5) 검출 -> OTHER_ID(2)
@@ -13,12 +13,15 @@ test_aruco_evaluator.py
     5. 우선순위 검증: 앞 사진 타 ID(7) + 뒤 사진 목표 ID(3) -> TARGET_FOUND(1)
     6. 예외 처리: 빈 배열(shots=[], rois=[]) 및 깨진 JPEG 바이트 건너뛰기
     7. read_ids 중복 제거 + 연속 2회 호출 시 내부 상태 초기화 검증
+    8. min_marker_px(20.0 px) 미만 초소형 노이즈 오인식 필터링 검증
 
 실행 방법:
-    pytest ~/ant_ws/src/amr_aruco_tracker/test/test_aruco_evaluator.py -v
+    pytest ~/ant_proj/src/amr_aruco_tracker/test/test_aruco_evaluator.py -v
 ================================================================================
 """
 
+import sys
+from pathlib import Path
 from types import SimpleNamespace
 from typing import List
 
@@ -31,8 +34,10 @@ from amr_aruco_tracker.aruco_evaluator import (
     OTHER_ID,
     TARGET_FOUND,
     ArucoRoiEvaluator,
-    make_synthetic_marker_jpeg,
 )
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_helpers import make_synthetic_marker_jpeg
 
 
 # ------------------------------------------------------------------------------
@@ -97,7 +102,7 @@ def test_1_target_found_early_exit(evaluator: ArucoRoiEvaluator, imgs):
 
     assert res.status == TARGET_FOUND
     assert res.matched_count == 1
-    assert 3 in res.read_ids
+    assert res.read_ids == [3]
     # Early Exit 확인: 총 3개 ROI 중 앞의 2개만 검사하고 즉시 종료해야 함
     assert res.inspected_rois == 2
     assert 7 not in res.read_ids
@@ -143,7 +148,8 @@ def test_4_bystander_other_id_ignored(evaluator: ArucoRoiEvaluator, imgs):
 
     assert res.status == NOT_FOUND
     assert res.matched_count == 0
-    assert res.read_ids == [7]
+    assert res.read_ids == []
+    assert res.bystander_ids == [7]
 
 
 def test_5_priority_target_over_other(evaluator: ArucoRoiEvaluator, imgs):

@@ -38,9 +38,11 @@ uint8 shot_set
 # 최종 판정 상태 코드 (TARGET_FOUND=1 / OTHER_ID=2 / NOT_FOUND=3)
 uint8 status
 
-# 판독하는 동안 실제로 읽힌 모든 ArUco 마커 ID 목록
+# 추종 대상 ROI(is_target_person=true)에서 읽힌 유효 ArUco 마커 ID 목록
+# (단, 옆 사람 ROI에서 target_marker_id가 읽혀 Early Exit 성공하면 해당 target_marker_id 포함)
+# 옆 사람(is_target_person=false) ROI의 타 ID는 오탈락 방지를 위해 제외하고 노드 로그에만 남깁니다.
 # 중복을 제거하고 오름차순으로 정렬해 반환합니다. (예: [7, 7, 7] -> [7])
-# 아무 마커도 읽히지 않았으면 빈 배열([])입니다.
+# 해당하는 마커가 없으면 빈 배열([])입니다.
 int32[] read_ids
 
 # 목표 ID 일치 횟수

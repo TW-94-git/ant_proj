@@ -1,0 +1,92 @@
+# rosbag 녹화 · 재생 테스트 결과 (로컬 격리: ROS_DOMAIN_ID=99, LOCALHOST)
+# 실행일: 2026-12-31 09:59:03
+# 저장 경로: /home/hv-04/ant_proj/bags/aruco_shots_demo (.gitignore 제외)
+# 녹화 명령: ros2 bag record --disable-keyboard-controls -o /home/hv-04/ant_proj/bags/aruco_shots_demo /robot4/aruco/shots
+# 재생 명령: ros2 bag play /home/hv-04/ant_proj/bags/aruco_shots_demo --disable-keyboard-controls --delay 1.5 --rate 0.05 --wait-for-all-acked 2000
+# 검증 방식: mock_shots_publisher.py 없이 ros2 bag play 단독으로 amr_aruco_tracker_node 구동
+
+=== [1] ros2 bag info /home/hv-04/ant_proj/bags/aruco_shots_demo ===
+Files:             aruco_shots_demo_0.mcap
+Bag size:          54.9 KiB
+Storage id:        mcap
+ROS Distro:        jazzy
+Duration:          0.043017987s
+Start:             Dec 31 2026 09:46:51.233900050 (1798678011.233900050)
+End:               Dec 31 2026 09:46:51.276918037 (1798678011.276918037)
+Messages:          3
+Topic information: Topic: /robot4/aruco/shots | Type: ant_interfaces/msg/ArucoShotArray | Count: 3 | Serialization Format: cdr
+Service:           0
+Service information:
+
+=== [2] ros2 bag play 실행 출력 ===
+[WARN] [1798678739.853983950] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798678739.853996772] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[INFO] [1798678739.866383321] [rosbag2_player]: Set rate to 0.05
+[INFO] [1798678739.873026326] [rosbag2_player]: Playback until timestamp: -1
+[INFO] [1798678739.873151590] [rosbag2_player]: Sleep 1500000000 ns
+
+=== [3] amr_aruco_tracker_node 출력 (bag 재생 수신 → 판정 발행 3건) ===
+[INFO] [launch]: All log files can be found below /home/hv-04/.ros/log/2026-12-31-09-58-56-306081-hv-04-8388
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [amr_aruco_tracker_node-1]: process started with pid [8391]
+[amr_aruco_tracker_node-1] [WARN] [1798678736.661778782] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[amr_aruco_tracker_node-1] [WARN] [1798678736.661787767] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[amr_aruco_tracker_node-1] [INFO] [1798678736.767362863] [robot4.amr_aruco_tracker_node]: [준비 완료] 구독: /robot4/aruco/shots | 발행: /robot4/aruco/result | QoS: RELIABLE · KEEP_LAST(1) | 사전: DICT_4X4_50 | min_marker_px=20.0
+[amr_aruco_tracker_node-1] [INFO] [1798678741.481313720] [robot4.amr_aruco_tracker_node]: [요청 수신] mission_id=M-101, shot_set=1, target=3, rejected=[5], shots=5, total_rois=6
+[amr_aruco_tracker_node-1] [INFO] [1798678741.490969519] [robot4.amr_aruco_tracker_node]: [응답 발행] mission_id=M-101, shot_set=1, status=1(TARGET_FOUND), read_ids=[3], bystander_ids=[7], matched_count=1, 검사ROI=4/6, 처리시간=9.8ms
+[amr_aruco_tracker_node-1] [INFO] [1798678742.184283569] [robot4.amr_aruco_tracker_node]: [요청 수신] mission_id=M-102, shot_set=1, target=3, rejected=[5], shots=5, total_rois=5
+[amr_aruco_tracker_node-1] [INFO] [1798678742.192388727] [robot4.amr_aruco_tracker_node]: [응답 발행] mission_id=M-102, shot_set=1, status=2(OTHER_ID), read_ids=[7], bystander_ids=[], matched_count=0, 검사ROI=5/5, 처리시간=7.7ms
+[amr_aruco_tracker_node-1] [INFO] [1798678742.339329289] [robot4.amr_aruco_tracker_node]: [요청 수신] mission_id=M-103, shot_set=2, target=3, rejected=[5], shots=5, total_rois=10
+[amr_aruco_tracker_node-1] [INFO] [1798678742.345584880] [robot4.amr_aruco_tracker_node]: [응답 발행] mission_id=M-103, shot_set=2, status=3(NOT_FOUND), read_ids=[], bystander_ids=[7], matched_count=0, 검사ROI=10/10, 처리시간=6.0ms
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [amr_aruco_tracker_node-1]: sending signal 'SIGINT' to process[amr_aruco_tracker_node-1]
+[amr_aruco_tracker_node-1] Traceback (most recent call last):
+[amr_aruco_tracker_node-1]   File "/home/hv-04/ant_proj/install/amr_aruco_tracker/lib/amr_aruco_tracker/amr_aruco_tracker_node", line 33, in <module>
+[amr_aruco_tracker_node-1]     sys.exit(load_entry_point('amr-aruco-tracker', 'console_scripts', 'amr_aruco_tracker_node')())
+[amr_aruco_tracker_node-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[amr_aruco_tracker_node-1]   File "/home/hv-04/ant_proj/build/amr_aruco_tracker/amr_aruco_tracker/amr_aruco_tracker_node.py", line 181, in main
+[amr_aruco_tracker_node-1]     node.destroy_node()
+[amr_aruco_tracker_node-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1961, in destroy_node
+[amr_aruco_tracker_node-1]     while self._services:
+[amr_aruco_tracker_node-1]           ^^^^^^^^^^^^^^
+[amr_aruco_tracker_node-1] KeyboardInterrupt
+[ERROR] [amr_aruco_tracker_node-1]: process has died [pid 8391, exit code -2, cmd '/home/hv-04/ant_proj/install/amr_aruco_tracker/lib/amr_aruco_tracker/amr_aruco_tracker_node --ros-args -r __node:=amr_aruco_tracker_node -r __ns:=/robot4 --params-file /tmp/launch_params_we_s5j7k'].
+
+=== [4] ros2 topic echo /robot4/aruco/result 출력 (수신된 ArucoResult 3건) ===
+[WARN] [1798678738.897808048] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798678738.897814836] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+header:
+  stamp:
+    sec: 1798678741
+    nanosec: 489447874
+  frame_id: oakd_rgb_camera_optical_frame
+mission_id: M-101
+shot_set: 1
+status: 1
+read_ids:
+- 3
+matched_count: 1
+---
+header:
+  stamp:
+    sec: 1798678742
+    nanosec: 190560011
+  frame_id: oakd_rgb_camera_optical_frame
+mission_id: M-102
+shot_set: 1
+status: 2
+read_ids:
+- 7
+matched_count: 0
+---
+header:
+  stamp:
+    sec: 1798678742
+    nanosec: 344611140
+  frame_id: oakd_rgb_camera_optical_frame
+mission_id: M-103
+shot_set: 2
+status: 3
+read_ids: []
+matched_count: 0
+---

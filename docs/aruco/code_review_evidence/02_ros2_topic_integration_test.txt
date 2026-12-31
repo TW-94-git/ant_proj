@@ -1,0 +1,160 @@
+# ROS 2 토픽 통합 테스트 (로컬 격리: ROS_DOMAIN_ID=99, LOCALHOST)
+# 실행일: 2026-12-31 09:58:55
+# 노드 실행: ros2 launch amr_aruco_tracker aruco_tracker.launch.py robot_ns:=robot4
+# 퍼블리셔: python3 src/amr_aruco_tracker/test/mock_shots_publisher.py --ros-args -r __ns:=/robot4
+
+=== [1] mock_shots_publisher.py 출력 (3개 시나리오) ===
+[WARN] [1798678734.122406997] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798678734.122416474] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[INFO] [1798678734.370038817] [robot4.mock_shots_publisher]: [PASS] TARGET_FOUND | mission=M-101, shot_set=1, status=1, read_ids=[3], matched=1, 왕복시간=10.0ms (< 2000ms)
+[INFO] [1798678734.376725390] [robot4.mock_shots_publisher]: [PASS] OTHER_ID | mission=M-102, shot_set=1, status=2, read_ids=[7], matched=0, 왕복시간=5.7ms (< 2000ms)
+[INFO] [1798678734.384920267] [robot4.mock_shots_publisher]: [PASS] NOT_FOUND (bystander ignored) | mission=M-103, shot_set=2, status=3, read_ids=[], matched=0, 왕복시간=7.1ms (< 2000ms)
+[INFO] [1798678734.385534477] [robot4.mock_shots_publisher]: 모든 ROS 2 토픽 통합 테스트(3/3) 통과!
+
+=== [2] amr_aruco_tracker_node 출력 ===
+[INFO] [launch]: All log files can be found below /home/hv-04/.ros/log/2026-12-31-09-58-51-480705-hv-04-8291
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [amr_aruco_tracker_node-1]: process started with pid [8294]
+[amr_aruco_tracker_node-1] [WARN] [1798678731.807194308] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[amr_aruco_tracker_node-1] [WARN] [1798678731.807212184] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[amr_aruco_tracker_node-1] [INFO] [1798678731.954853963] [robot4.amr_aruco_tracker_node]: [준비 완료] 구독: /robot4/aruco/shots | 발행: /robot4/aruco/result | QoS: RELIABLE · KEEP_LAST(1) | 사전: DICT_4X4_50 | min_marker_px=20.0
+[amr_aruco_tracker_node-1] [INFO] [1798678734.338168243] [robot4.amr_aruco_tracker_node]: [요청 수신] mission_id=M-101, shot_set=1, target=3, rejected=[5], shots=5, total_rois=6
+[amr_aruco_tracker_node-1] [INFO] [1798678734.345644544] [robot4.amr_aruco_tracker_node]: [응답 발행] mission_id=M-101, shot_set=1, status=1(TARGET_FOUND), read_ids=[3], bystander_ids=[7], matched_count=1, 검사ROI=4/6, 처리시간=7.3ms
+[amr_aruco_tracker_node-1] [INFO] [1798678734.371893377] [robot4.amr_aruco_tracker_node]: [요청 수신] mission_id=M-102, shot_set=1, target=3, rejected=[5], shots=5, total_rois=5
+[amr_aruco_tracker_node-1] [INFO] [1798678734.376201903] [robot4.amr_aruco_tracker_node]: [응답 발행] mission_id=M-102, shot_set=1, status=2(OTHER_ID), read_ids=[7], bystander_ids=[], matched_count=0, 검사ROI=5/5, 처리시간=4.1ms
+[amr_aruco_tracker_node-1] [INFO] [1798678734.378817197] [robot4.amr_aruco_tracker_node]: [요청 수신] mission_id=M-103, shot_set=2, target=3, rejected=[5], shots=5, total_rois=10
+[amr_aruco_tracker_node-1] [INFO] [1798678734.384482741] [robot4.amr_aruco_tracker_node]: [응답 발행] mission_id=M-103, shot_set=2, status=3(NOT_FOUND), read_ids=[], bystander_ids=[7], matched_count=0, 검사ROI=10/10, 처리시간=5.5ms
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [amr_aruco_tracker_node-1]: sending signal 'SIGINT' to process[amr_aruco_tracker_node-1]
+[amr_aruco_tracker_node-1] Traceback (most recent call last):
+[amr_aruco_tracker_node-1]   File "/home/hv-04/ant_proj/install/amr_aruco_tracker/lib/amr_aruco_tracker/amr_aruco_tracker_node", line 33, in <module>
+[amr_aruco_tracker_node-1]     sys.exit(load_entry_point('amr-aruco-tracker', 'console_scripts', 'amr_aruco_tracker_node')())
+[amr_aruco_tracker_node-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[amr_aruco_tracker_node-1]   File "/home/hv-04/ant_proj/build/amr_aruco_tracker/amr_aruco_tracker/amr_aruco_tracker_node.py", line 181, in main
+[amr_aruco_tracker_node-1]     node.destroy_node()
+[amr_aruco_tracker_node-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1962, in destroy_node
+[amr_aruco_tracker_node-1]     self.destroy_service(self._services[0])
+[amr_aruco_tracker_node-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1886, in destroy_service
+[amr_aruco_tracker_node-1]     service.destroy()
+[amr_aruco_tracker_node-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/service.py", line 123, in destroy
+[amr_aruco_tracker_node-1]     self.__service.destroy_when_not_in_use()
+[amr_aruco_tracker_node-1] KeyboardInterrupt
+[ERROR] [amr_aruco_tracker_node-1]: process has died [pid 8294, exit code -2, cmd '/home/hv-04/ant_proj/install/amr_aruco_tracker/lib/amr_aruco_tracker/amr_aruco_tracker_node --ros-args -r __node:=amr_aruco_tracker_node -r __ns:=/robot4 --params-file /tmp/launch_params_k2o7_lre'].
+
+=== [3] 메시지 인터페이스 확인: ant_interfaces/msg/ArucoShotArray ===
+# ==============================================================================
+# ArucoShotArray.msg
+# ------------------------------------------------------------------------------
+# 역할:
+#   로봇이 정지한 뒤 0.2초 간격으로 촬영한 5장의 사진 × 각 사진의 모든 각반 ROI를
+#   "한 번에 묶어" ArUco 판독 노드로 보내는 요청 메시지입니다.
+#
+# 통신 규격:
+#   - 토픽명: /robot{4,5}/aruco/shots
+#   - QoS  : RELIABLE, KEEP_LAST(1)
+#   - 송신 : band_detector (김용수)
+#   - 수신 : amr_aruco_tracker_node (장태원)
+# ==============================================================================
+
+# 메시지 발행 시각 및 프레임 정보
+std_msgs/Header header
+	builtin_interfaces/Time stamp
+		int32 sec
+		uint32 nanosec
+	string frame_id
+
+# 현재 수행 중인 임무(미션) 고유 번호 (김태호님 follow_and_verify 기준 string)
+# ArUco 노드는 응답(ArucoResult)에 이 값을 그대로 복사(에코)해 돌려줍니다.
+string mission_id
+
+# 촬영 회차 구분
+#   - 1: 첫 번째 촬영 세트 (5장)
+#   - 2: NOT_FOUND(3) 이후 1회 재촬영 세트 (5장)
+# ArUco 노드는 응답(ArucoResult)에 이 값을 그대로 복사(에코)해 돌려줍니다.
+uint8 shot_set
+
+# 이번에 찾아야 할 호출자(작업자)의 ArUco 마커 ID
+# ※ 이 값을 메시지로 직접 받기 때문에 ArUco 노드는 DB에서 worker 테이블을
+#    따로 조회하지 않습니다.
+int32 target_marker_id
+
+# 이전 검사에서 이미 "다른 사람"으로 판명되어 탈락 처리된 마커 ID 목록
+# 추종 중인 작업자(is_target_person=true) ROI에서 이 목록의 ID가 읽히면
+# OTHER_ID(2)로 판정합니다.
+int32[] rejected_marker_ids
+
+# 정지 후 0.2초 간격으로 촬영된 프레임 배열 (보통 5장)
+# ※ 빈 배열(shots=[])이 들어와도 에러를 내지 않고 NOT_FOUND(3)를 응답합니다.
+ArucoShot[] shots
+	builtin_interfaces/Time stamp
+		int32 sec
+		uint32 nanosec
+	ArucoRoi[] rois
+		uint8 candidate_index
+		int32[4] roi
+		sensor_msgs/CompressedImage image
+			std_msgs/Header header #
+				builtin_interfaces/Time stamp
+					int32 sec
+					uint32 nanosec
+				string frame_id
+			string format                #
+			uint8[] data                 #
+		bool is_target_person
+
+=== [4] 메시지 인터페이스 확인: ant_interfaces/msg/ArucoResult ===
+# ==============================================================================
+# ArucoResult.msg
+# ------------------------------------------------------------------------------
+# 역할:
+#   amr_aruco_tracker_node가 ArucoShotArray(5장 × ROI)를 판독한 결과를
+#   band_detector(김용수)로 1회 돌려주는 응답 메시지입니다.
+#
+# 통신 규격:
+#   - 토픽명: /robot{4,5}/aruco/result
+#   - QoS  : RELIABLE, KEEP_LAST(1)
+#   - 송신 : amr_aruco_tracker_node (장태원)
+#   - 수신 : band_detector (김용수) — 2초 타임아웃 적용
+#
+# 판정 우선순위 (중요):
+#   1순위: TARGET_FOUND (1) — target_marker_id가 어느 ROI에서든 1번이라도 검출
+#   2순위: OTHER_ID     (2) — 추종 대상(is_target_person=true)에서 타/탈락 ID 검출
+#   3순위: NOT_FOUND    (3) — 위 두 조건 모두 해당 없음 (빈 배열 포함)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# status 필드에 들어가는 상수 정의
+# 코드에서는 숫자(1, 2, 3) 대신 ArucoResult.TARGET_FOUND 처럼 상수로 사용하세요.
+# ------------------------------------------------------------------------------
+uint8 TARGET_FOUND = 1  # 목표 작업자 ID 확인 성공 (Early Exit로 즉시 종료)
+uint8 OTHER_ID = 2      # 추종 대상 각반에서 타인/탈락 ID 검출
+uint8 NOT_FOUND = 3     # 모든 shot × ROI에서 목표 ID 및 추종 대상 타 ID 미검출
+
+# 응답 메시지 발행 시각 및 프레임 정보
+std_msgs/Header header
+	builtin_interfaces/Time stamp
+		int32 sec
+		uint32 nanosec
+	string frame_id
+
+# 요청(ArucoShotArray)에서 받은 mission_id(string)를 그대로 복사(에코)한 값
+# 수신 측(김용수님)에서 보낸 요청에 대한 응답이 맞는지 검증할 때 사용합니다.
+string mission_id
+
+# 요청(ArucoShotArray)에서 받은 shot_set(1 또는 2)을 그대로 복사(에코)한 값
+uint8 shot_set
+
+# 최종 판정 상태 코드 (TARGET_FOUND=1 / OTHER_ID=2 / NOT_FOUND=3)
+uint8 status
+
+# 추종 대상 ROI(is_target_person=true)에서 읽힌 유효 ArUco 마커 ID 목록
+# (단, 옆 사람 ROI에서 target_marker_id가 읽혀 Early Exit 성공하면 해당 target_marker_id 포함)
+# 옆 사람(is_target_person=false) ROI의 타 ID는 오탈락 방지를 위해 제외하고 노드 로그에만 남깁니다.
+# 중복을 제거하고 오름차순으로 정렬해 반환합니다. (예: [7, 7, 7] -> [7])
+# 해당하는 마커가 없으면 빈 배열([])입니다.
+int32[] read_ids
+
+# 목표 ID 일치 횟수
+#   - TARGET_FOUND(1)일 때: 1 (1번 찾으면 즉시 중단하므로 최대 1)
+#   - OTHER_ID(2) / NOT_FOUND(3)일 때: 0
+uint8 matched_count

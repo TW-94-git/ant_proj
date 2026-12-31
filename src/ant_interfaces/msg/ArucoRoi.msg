@@ -26,6 +26,7 @@ sensor_msgs/CompressedImage image
 
 # 이 ROI가 현재 로봇이 추종 중인 목표 작업자의 각반인지 여부
 #   - true : 추종 중인 작업자 각반 (여기서 타 ID/탈락 ID가 읽히면 OTHER_ID=2)
-#   - false: 옆 사람 각반 (여기서 타 ID가 읽혀도 탈락 사유로 보지 않고 무시)
+#   - false: 옆 사람 각반 (여기서 타 ID가 읽혀도 탈락 사유로 보지 않고,
+#            read_ids[]에서도 제외해 로컬 로그 bystander_ids에만 기록)
 # ※ 단, target_marker_id가 읽히면 is_target_person 값과 무관하게 TARGET_FOUND=1!
 bool is_target_person

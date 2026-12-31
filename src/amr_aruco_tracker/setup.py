@@ -23,7 +23,7 @@ setup(
     maintainer_email='hv-04@example.com',
     description='정지 후 5장×ROI를 수신해 ArUco ID를 판독하고 aruco/result로 응답하는 ROS 2 노드',
     license='Apache-2.0',
-    tests_require=['pytest'],
+    extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
             # ros2 run amr_aruco_tracker amr_aruco_tracker_node 로 실행할 수 있게 등록

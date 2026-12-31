@@ -13,16 +13,18 @@ mock_shots_publisher.py
 
 실행 예시:
     # 터미널 1
-    source ~/ant_ws/install/setup.bash
-    ros2 run amr_aruco_tracker amr_aruco_tracker_node
+    source ~/ant_proj/install/setup.bash
+    ros2 launch amr_aruco_tracker aruco_tracker.launch.py robot_ns:=robot4
 
     # 터미널 2
-    source ~/ant_ws/install/setup.bash
-    python3 ~/ant_ws/src/amr_aruco_tracker/test/mock_shots_publisher.py
+    source ~/ant_proj/install/setup.bash
+    python3 ~/ant_proj/src/amr_aruco_tracker/test/mock_shots_publisher.py
 ================================================================================
 """
 
+import sys
 import time
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -31,7 +33,9 @@ from rclpy.node import Node
 from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
 
 from ant_interfaces.msg import ArucoResult, ArucoRoi, ArucoShot, ArucoShotArray
-from amr_aruco_tracker.aruco_evaluator import make_synthetic_marker_jpeg
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_helpers import make_synthetic_marker_jpeg
 
 
 def make_blank_jpeg() -> bytes:
@@ -118,6 +122,7 @@ class MockShotsPublisher(Node):
         msg: ArucoShotArray,
         expected_status: int,
         expected_matched: int,
+        expected_read_ids,
         timeout_sec: float = 2.0,
     ) -> None:
         """요청 1건 발행 -> 최대 2초(확정 타임아웃) 안에 응답 수신 및 자동 검증"""
@@ -141,6 +146,9 @@ class MockShotsPublisher(Node):
         )
         assert res.matched_count == expected_matched, (
             f"[{name}] matched_count 불일치: 기대={expected_matched}, 실제={res.matched_count}"
+        )
+        assert list(res.read_ids) == expected_read_ids, (
+            f"[{name}] read_ids 불일치: 기대={expected_read_ids}, 실제={list(res.read_ids)}"
         )
 
         self.get_logger().info(
@@ -174,7 +182,7 @@ def main() -> None:
                 [node.build_roi(blank, True, 0)],
             ],
         )
-        node.send_and_verify("TARGET_FOUND", msg1, ArucoResult.TARGET_FOUND, 1)
+        node.send_and_verify("TARGET_FOUND", msg1, ArucoResult.TARGET_FOUND, 1, [3])
 
         # 시나리오 2: OTHER_ID(2) — 추종 대상 각반에서 타 ID(7) 검출
         msg2 = node.build_shots_msg(
@@ -186,9 +194,9 @@ def main() -> None:
                 [node.build_roi(id7, True, 0)] for _ in range(5)
             ],
         )
-        node.send_and_verify("OTHER_ID", msg2, ArucoResult.OTHER_ID, 0)
+        node.send_and_verify("OTHER_ID", msg2, ArucoResult.OTHER_ID, 0, [7])
 
-        # 시나리오 3: NOT_FOUND(3) — 옆 사람 각반의 타 ID(7)는 무시
+        # 시나리오 3: NOT_FOUND(3) — 옆 사람 각반의 타 ID(7)는 무시 (read_ids에서도 제외)
         msg3 = node.build_shots_msg(
             mission_id="M-103",
             shot_set=2,
@@ -199,7 +207,7 @@ def main() -> None:
                 for _ in range(5)
             ],
         )
-        node.send_and_verify("NOT_FOUND (bystander ignored)", msg3, ArucoResult.NOT_FOUND, 0)
+        node.send_and_verify("NOT_FOUND (bystander ignored)", msg3, ArucoResult.NOT_FOUND, 0, [])
 
         node.get_logger().info("모든 ROS 2 토픽 통합 테스트(3/3) 통과!")
     finally:

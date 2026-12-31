@@ -14,11 +14,11 @@ amr_aruco_tracker_node.py
     - 이미지 인코딩: JPEG 품질 95 (원본 픽셀 Crop, 추가 Crop 없음)
 
 실행 예시:
-    # 방법 1 (권장 — launch 파일 사용, 강의안 Day5/Day6 기준)
+    # 방법 1 (권장 — launch 파일로 네임스페이스·파라미터 일괄 지정)
     ros2 launch amr_aruco_tracker aruco_tracker.launch.py robot_ns:=robot4
     ros2 launch amr_aruco_tracker aruco_tracker.launch.py robot_ns:=robot5
 
-    # 방법 2 (ROS 2 표준 네임스페이스 지정 — 강의안 day2/2_1_e 패턴)
+    # 방법 2 (ROS 2 표준 네임스페이스 리매핑 지정)
     ros2 run amr_aruco_tracker amr_aruco_tracker_node --ros-args -r __ns:=/robot5
 
     # 방법 3 (파라미터로 직접 지정, 기본값: robot4)
@@ -57,7 +57,6 @@ class AmrArucoTrackerNode(Node):
         # 1. 로봇 네임스페이스 결정
         #    - 우선순위 1: ROS 2 표준 네임스페이스 (self.get_namespace())
         #                  예) --ros-args -r __ns:=/robot5 또는 launch의 namespace='robot5'
-        #                  (강의안 day2/2_1_e_capture_comp_image.py 패턴)
         #    - 우선순위 2: robot_ns 파라미터 (네임스페이스가 '/'일 때 사용, 기본값: robot4)
         # ------------------------------------------------------------------
         self.declare_parameter("robot_ns", "robot4")
@@ -104,12 +103,21 @@ class AmrArucoTrackerNode(Node):
 
         self.get_logger().info(
             f"[준비 완료] 구독: {self.shots_topic} | 발행: {self.result_topic} | "
-            f"QoS: RELIABLE · KEEP_LAST(1) | 사전: DICT_4X4_50"
+            f"QoS: RELIABLE · KEEP_LAST(1) | 사전: DICT_4X4_50 | "
+            f"min_marker_px={self.evaluator.min_marker_px}"
         )
 
     def on_shots_received(self, msg: ArucoShotArray) -> None:
         """
         /robot{4,5}/aruco/shots 메시지가 도착할 때마다 실행되는 콜백 함수입니다.
+
+        입력:
+            msg: ArucoShotArray (mission_id, shot_set, target_marker_id, rejected_marker_ids, shots[])
+        처리:
+            ArucoRoiEvaluator.evaluate_shots()로 전체 shot × ROI를 판독합니다.
+            옆 사람(is_target_person=False) ROI의 타 ID는 응답에서 제외하고 로그(bystander_ids)에만 남깁니다.
+        출력:
+            mission_id·shot_set을 에코한 ArucoResult를 /robot{4,5}/aruco/result로 1회 발행합니다.
         """
         t_start = time.perf_counter()
 
@@ -154,7 +162,8 @@ class AmrArucoTrackerNode(Node):
 
         self.get_logger().info(
             f"[응답 발행] mission_id={result_msg.mission_id}, shot_set={result_msg.shot_set}, "
-            f"status={result_msg.status}({status_name}), read_ids={result_msg.read_ids}, "
+            f"status={result_msg.status}({status_name}), read_ids={list(result_msg.read_ids)}, "
+            f"bystander_ids={eval_res.bystander_ids}, "
             f"matched_count={result_msg.matched_count}, "
             f"검사ROI={eval_res.inspected_rois}/{total_rois}, 처리시간={elapsed_ms:.1f}ms"
         )
